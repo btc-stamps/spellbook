@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: bitcoin_stamps_outputs
+    description: >
+      Bitcoin Stamps protocol P2SH outputs containing encoded data.
+      Bitcoin Stamps embed image and data into Bitcoin transaction outputs using bare multisig scripts,
+      ensuring the data is stored in the UTXO set rather than witness data or OP_RETURN.
+    meta:
+      sector: stamps
+      contributors: ['stampchain']
+    config:
+      tags: ['bitcoin', 'stamps', 'protocol', 'nft']
+    columns:
+      - name: tx_hash
+        description: "Transaction hash containing the stamp output"
+        tests:
+          - not_null
+
+      - name: output_index
+        description: "Index of the stamp output within the transaction"
+        tests:
+          - not_null
+
+      - name: block_time
+        description: "Timestamp when the transaction was confirmed"
+        tests:
+          - not_null
+
+      - name: block_number
+        description: "Block number where the transaction was confirmed"
+        tests:
+          - not_null
+
+      - name: output_script
+        description: "Raw output script containing the encoded stamp data"
+
+      - name: value
+        description: "Satoshi value of the output (typically dust amount)"
+
+      - name: stamp_id
+        description: "Unique identifier for each stamp (derived from processing order)"
+
+      - name: data_encoding
+        description: "Encoding method used (e.g., base64, base85)"
+
+      - name: decoded_size
+        description: "Size of the decoded data in bytes"
